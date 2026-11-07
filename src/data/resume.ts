@@ -8,7 +8,7 @@ export const PROFILE = {
   linkedinLabel: 'in/syed-althamas',
   github: 'https://github.com/althamas-syed',
   githubLabel: 'althamas-syed',
-  website: 'https://syedalthamas.net',
+  website: 'https://syedalthamas.me',
   resumePdf: '/syed-althamas-resume.pdf',
   summary: [
     'MBA Finance and B.Com Computer Applications graduate with practical exposure through two remote data analytics internships and portfolio projects in SQL Server, Python, Power BI and Advanced Excel.',
@@ -153,5 +153,5 @@ export const CERTS = [
 export const CONTACT_LINKS = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/syed-althamas', sub: 'in/syed-althamas' },
   { label: 'GitHub', href: 'https://github.com/althamas-syed', sub: 'althamas-syed' },
-  { label: 'Website', href: 'https://syedalthamas.net', sub: 'syedalthamas.net' },
+  { label: 'Website', href: 'https://syedalthamas.me', sub: 'syedalthamas.me' },
 ]
