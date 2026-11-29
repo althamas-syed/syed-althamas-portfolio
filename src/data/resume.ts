@@ -4,25 +4,25 @@ export const PROFILE = {
   location: 'Kurnool, Andhra Pradesh, India',
   phone: '+91 7207040700',
   email: 'althamassyed@gmail.com',
-  linkedin: 'https://www.linkedin.com/in/syed-althamas',
-  linkedinLabel: 'in/syed-althamas',
+  linkedin: 'https://www.linkedin.com/in/syedalthamas',
+  linkedinLabel: 'in/syedalthamas',
   github: 'https://github.com/althamas-syed',
   githubLabel: 'althamas-syed',
   website: 'https://syedalthamas.me',
   resumePdf: '/syed-althamas-resume.pdf',
   summary: [
     'MBA Finance and B.Com Computer Applications graduate with practical exposure through two remote data analytics internships and portfolio projects in SQL Server, Python, Power BI and Advanced Excel.',
-    'My main retail profitability project covered 180K+ records across seven source tables and 50 stores; I compared 16 KPI definitions independently in Python and SQL to validate reporting accuracy.',
+    'My main retail profitability project covered 183,979 source rows across seven linked tables; I cross-checked business KPIs between Python and SQL Server for reporting accuracy. I have also built and deployed two live Streamlit apps: an NSE equity valuation engine and an Indian Railways delay analytics agent.',
     'I also analyzed 5,000 cleaned customer-shopping records and validated 2,993 orders in RetailNova. Looking for an entry-level Data Analyst, MIS, Reporting or Finance Analytics role; open to Hyderabad, Bengaluru, Chennai and remote work, and available within 15 days.',
   ],
   languages: ['English (Professional)', 'Telugu (Native)', 'Hindi (Working)'],
 }
 
 export const STATS = [
-  { count: 180, suffix: 'K+', decimals: 0, label: 'Retail records analyzed' },
-  { count: 16, suffix: '/16', decimals: 0, label: 'KPI checks reconciled' },
+  { count: 183979, suffix: '', decimals: 0, label: 'Retail source rows analyzed' },
+  { count: 20, suffix: '', decimals: 0, label: 'Retail SQL business queries' },
   { count: 5000, suffix: '', decimals: 0, label: 'Shopping customers analyzed' },
-  { count: 2, suffix: '', decimals: 0, label: 'Customer Power BI pages' },
+  { count: 2, suffix: '', decimals: 0, label: 'Live Streamlit apps' },
 ]
 
 export const COMPETENCIES = [
@@ -84,16 +84,16 @@ export const SKILL_BARS = [
 
 export const PROJECTS = [
   {
-    title: 'Retail Chain Profitability & Refund Analysis',
+    title: 'Retail Chain Profit Leakage & Demand Optimization',
     tools: ['Python', 'SQL Server', 'Power BI', 'Excel'],
-    desc: 'Analyzed 180K+ records across seven retail source tables and 50 stores, investigating pricing, profitability, matched refunds, stockouts and vendor delivery. Reconciled 16/16 KPI definitions between Python and SQL and completed 20 business SQL analyses. Produced prioritized review outputs; approved refunds are not automatically fraudulent or profit lost. GenAI-assisted insight drafts were explored, but no chatbot or autonomous agent is presented as deployed.',
+    desc: 'Analyzed 183,979 source rows across seven linked retail tables, including 81,600 sales rows; cleaned 78,647 valid sales records and analyzed 73,113 delivered sales lines (7.04% cancellation line rate). Reviewed 1,207 approved, uniquely matched refunds worth INR 4.07 lakh and flagged 20,038 below-cost delivered lines for financial review, using 20 SQL business queries. Cross-checked business KPIs between Python and SQL Server. Refunds are for review, not automatically fraud or lost profit.',
     metrics: [
-      { value: '180K+', label: 'Retail records reviewed' },
-      { value: '16/16', label: 'KPIs reconciled' },
-      { value: '20', label: 'SQL analyses' },
+      { value: '183,979', label: 'Source rows' },
+      { value: '1,207', label: 'Refunds reviewed' },
+      { value: '20', label: 'SQL queries' },
     ],
     bars: [88, 62, 74, 91, 57, 83, 69, 95],
-    tag: 'Profitability · Refund review · 50 stores',
+    tag: 'Profitability · Refund review · 7 tables',
   },
   {
     title: 'Customer Behaviour Analysis',
@@ -110,7 +110,7 @@ export const PROJECTS = [
   {
     title: 'RetailNova Performance & Behavioral Analytics',
     tools: ['Python', 'SQL Server', 'Power BI Design'],
-    desc: 'Cleaned and linked five retail tables; validated 2,993 orders while documenting conflicting IDs, invalid dates and store-mapping exceptions. Reconciled approximately USD 816,994 sales and USD 243,574 gross contribution, giving 29.81% gross margin before operating costs. Prepared SQL analysis and a five-page Power BI reporting design; not presented as a fully verified deployed dashboard.',
+    desc: 'Cleaned and linked five retail tables; validated 3,060 raw sales rows down to 2,993 clean orders using 15 SQL queries and Excel models, quarantining duplicates, conflicting records and invalid dates. Reconciled approximately USD 816,994 sales and USD 243,574 gross contribution, giving 29.81% gross margin before operating costs. Designed a five-page Power BI reporting layout (RFM segmentation, cohort retention, store MIS); not presented as a fully verified deployed dashboard.',
     metrics: [
       { value: '2,993', label: 'Validated orders' },
       { value: '$816,994', label: 'Sales analyzed' },
@@ -119,11 +119,43 @@ export const PROJECTS = [
     bars: [72, 85, 60, 92, 68, 78, 88, 64],
     tag: 'Data quality · Five tables · Reporting design',
   },
+  {
+    title: 'AI Equity Research & Valuation Engine (NSE)',
+    tools: ['Python', 'yfinance', 'Streamlit', 'Gemini API', 'OpenPyXL'],
+    desc: 'Built and deployed a live valuation app that pulls 4-year NSE financials via API to compute ROE, ROCE, margins, CAPM-based WACC and a 5-year FCF DCF with interactive sliders, a 5x5 sensitivity matrix and one-click .xlsx export. Uses the Gemini API with date-grounded prompting to write 1-page equity research memos comparing intrinsic value to live prices.',
+    metrics: [
+      { value: '4-yr', label: 'NSE financials' },
+      { value: '5x5', label: 'Sensitivity matrix' },
+      { value: 'Live', label: 'Streamlit app' },
+    ],
+    bars: [60, 72, 80, 66, 90, 74, 84, 70],
+    tag: 'DCF · WACC · Gemini memos',
+    links: [
+      { label: 'Live app', href: 'https://ai-equity-valuation.streamlit.app' },
+      { label: 'GitHub', href: 'https://github.com/althamas-syed/ai-equity-valuation' },
+    ],
+  },
+  {
+    title: 'Indian Railways Delay Analytics Agent',
+    tools: ['Python', 'Streamlit', 'SQLite', 'SQL Server', 'Gemini Function Calling'],
+    desc: 'Built and deployed a conversational analytics agent that combines live train tracking and seat availability REST APIs with a historical delay database (SQLite / SQL Server). Gemini Function Calling routes natural-language questions into API calls and SQL lookups, showing real-time status and historical delay trends in a mobile-ready Streamlit app.',
+    metrics: [
+      { value: 'Live', label: 'Train tracking' },
+      { value: 'SQL', label: 'Delay history' },
+      { value: 'Live', label: 'Streamlit app' },
+    ],
+    bars: [70, 58, 82, 64, 88, 72, 78, 92],
+    tag: 'REST APIs · Function calling · Delays',
+    links: [
+      { label: 'Live app', href: 'https://indian-railways-delay-agent.streamlit.app' },
+      { label: 'GitHub', href: 'https://github.com/althamas-syed/indian-railways-delay-agent' },
+    ],
+  },
 ]
 
 export const EDU = [
   {
-    degree: 'MBA — Finance · CGPA 8.11',
+    degree: 'MBA — Finance',
     school: 'Santhiram Engineering College, Nandyal (JNTU Anantapur)',
     period: '2023 – 2025',
   },
@@ -151,7 +183,7 @@ export const CERTS = [
 ]
 
 export const CONTACT_LINKS = [
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/syed-althamas', sub: 'in/syed-althamas' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/syedalthamas', sub: 'in/syedalthamas' },
   { label: 'GitHub', href: 'https://github.com/althamas-syed', sub: 'althamas-syed' },
   { label: 'Website', href: 'https://syedalthamas.me', sub: 'syedalthamas.me' },
 ]

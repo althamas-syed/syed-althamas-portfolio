@@ -101,6 +101,15 @@ export default function Projects() {
                     </span>
                   ))}
                 </div>
+                {'links' in p && p.links && (
+                  <div className="mt-5 flex flex-wrap gap-4">
+                    {p.links.map((l) => (
+                      <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className="font-mono text-xs uppercase tracking-wider text-fuchsia-300 underline underline-offset-4" data-hover>
+                        {l.label} ↗
+                      </a>
+                    ))}
+                  </div>
+                )}
               </div>
             </article>
           )
