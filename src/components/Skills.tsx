@@ -1,33 +1,9 @@
-import { useEffect } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { SectionHeading } from './ui'
 import { SKILL_CATS, SKILL_BARS } from '../data/resume'
-
-gsap.registerPlugin(ScrollTrigger)
 
 const TOOLS = ['SQL', 'T-SQL', 'MySQL', 'Python', 'Pandas', 'NumPy', 'Power BI', 'DAX', 'Power Query', 'Tableau', 'Advanced Excel', 'XLOOKUP', 'PivotTables', 'Statistics', 'RFM', 'Cohort Analysis', 'Jupyter', 'Git']
 
 export default function Skills() {
-  useEffect(() => {
-    const els = gsap.utils.toArray<HTMLElement>('.skill-fill')
-    const tween = gsap.fromTo(
-      els,
-      { width: '0%' },
-      {
-        width: (i) => `${SKILL_BARS[i].w}%`,
-        duration: 1.3,
-        ease: 'power3.out',
-        stagger: 0.09,
-        scrollTrigger: { trigger: els[0]?.parentElement, start: 'top 88%', once: true },
-      },
-    )
-    return () => {
-      tween.scrollTrigger?.kill()
-      tween.kill()
-    }
-  }, [])
-
   return (
     <section id="skills" className="relative mx-auto max-w-6xl px-6 py-24 md:py-36">
       <SectionHeading index="04" eyebrow="Toolbox" title="Skills &" accent="stack" />
@@ -53,17 +29,13 @@ export default function Skills() {
         ))}
       </div>
 
-      <div className="glass mt-6 rounded-2xl p-8" data-reveal>
-        <div className="grid gap-x-12 gap-y-6 md:grid-cols-2">
+      <div className="glass mt-6 rounded-2xl p-6 md:p-8" data-reveal>
+        <div className="eyebrow mb-5">Core strengths</div>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {SKILL_BARS.map((b) => (
-            <div key={b.name}>
-              <div className="mb-2 flex items-baseline justify-between">
-                <span className="text-sm font-medium text-white">{b.name}</span>
-                <span className="font-mono text-[0.68rem] tracking-wider text-white/40">{b.level}</span>
-              </div>
-              <div className="skill-bar" data-w={b.w}>
-                <span className="skill-fill" />
-              </div>
+            <div key={b.name} className="flex items-center justify-between gap-3 rounded-xl border border-white/[0.07] bg-white/[0.03] px-4 py-3">
+              <span className="text-sm font-medium text-white">{b.name}</span>
+              <span className="rounded-full border border-fuchsia-400/30 bg-fuchsia-500/10 px-2.5 py-0.5 font-mono text-[0.6rem] uppercase tracking-wider text-fuchsia-300">{b.level}</span>
             </div>
           ))}
         </div>

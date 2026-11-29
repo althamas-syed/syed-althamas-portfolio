@@ -3,7 +3,7 @@ import Magnetic from './Magnetic'
 import { PROFILE } from '../data/resume'
 import { scrollToTarget } from '../lib/lenis'
 
-const ROLES = ['Data Analyst', 'Analytics & Insights Associate', 'SQL  •  Python  •  Power BI', 'Data Storyteller']
+const ROLES = ['Data Analyst', 'MIS & Finance Reporting', 'SQL  •  Python  •  Power BI', 'Streamlit App Builder']
 
 const MARQUEE = [
   'DATA CLEANING',
@@ -13,7 +13,6 @@ const MARQUEE = [
   'POWER BI',
   'DASHBOARDS',
   'KPI REPORTING',
-  'STORYTELLING',
   'TABLEAU',
   'ADVANCED EXCEL',
 ]
@@ -46,14 +45,6 @@ export default function Hero() {
 
   return (
     <section id="hero" className="relative flex min-h-screen flex-col overflow-hidden">
-      {/* giant outline backdrop */}
-      <div
-        className="outline-text pointer-events-none absolute inset-x-0 top-24 select-none whitespace-nowrap text-center font-display text-[16vw] font-semibold leading-none opacity-60 md:top-32"
-        data-parallax="8"
-        aria-hidden
-      >
-        DATA → DECISIONS
-      </div>
 
       <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center px-6 pt-28 text-center">
         <div className="eyebrow mb-6 flex items-center gap-3" data-reveal>
@@ -73,8 +64,8 @@ export default function Hero() {
         </h1>
 
         <p className="mt-6 font-mono text-sm text-white/60 md:text-base" data-reveal>
-          I turn <span className="text-white">messy data</span> into clear signal —{' '}
-          <span className="text-white">recoverable revenue</span> included.
+          Entry-level analyst focused on <span className="text-white">SQL validation</span>,{' '}
+          <span className="text-white">Power BI reporting</span> and <span className="text-white">finance analytics</span>.
         </p>
 
         <div className="mt-4 flex h-8 items-center font-mono text-lg text-fuchsia-300 md:text-xl" data-reveal>
@@ -108,7 +99,15 @@ export default function Hero() {
         </div>
 
         <div
-          className="mt-14 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 font-mono text-xs text-white/45"
+          className="mt-8 inline-flex max-w-xl items-center gap-3 rounded-full border border-emerald-400/25 bg-emerald-400/[0.07] px-5 py-2 text-xs text-emerald-200/90"
+          data-reveal
+        >
+          <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-400 shadow-[0_0_10px_2px_rgba(52,211,153,0.7)]" />
+          Open to Data Analyst, MIS and Finance Analytics roles · Hyderabad, Bengaluru, Chennai or remote
+        </div>
+
+        <div
+          className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 font-mono text-xs text-white/45"
           data-reveal
         >
           <a href={`mailto:${PROFILE.email}`} className="transition-colors hover:text-fuchsia-300" data-hover>

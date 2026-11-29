@@ -1,10 +1,6 @@
-import { useEffect, type MouseEvent } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { type MouseEvent } from 'react'
 import { SectionHeading } from './ui'
 import { PROJECTS } from '../data/resume'
-
-gsap.registerPlugin(ScrollTrigger)
 
 function handleGlow(e: MouseEvent<HTMLDivElement>) {
   const el = e.currentTarget
@@ -14,29 +10,6 @@ function handleGlow(e: MouseEvent<HTMLDivElement>) {
 }
 
 export default function Projects() {
-  useEffect(() => {
-    const els = gsap.utils.toArray<HTMLElement>('.chart-bar')
-    const tw = els.map((el, i) =>
-      gsap.fromTo(
-        el,
-        { scaleY: 0 },
-        {
-          scaleY: 1,
-          duration: 0.8,
-          ease: 'power3.out',
-          delay: (i % 18) * 0.045,
-          scrollTrigger: { trigger: el.closest('.chart'), start: 'top 88%', once: true },
-        },
-      ),
-    )
-    return () => {
-      tw.forEach((t) => {
-        t.scrollTrigger?.kill()
-        t.kill()
-      })
-    }
-  }, [])
-
   return (
     <section id="projects" className="relative mx-auto max-w-6xl px-6 py-24 md:py-36">
       <SectionHeading index="05" eyebrow="Featured work" title="Projects that" accent="move numbers" />
@@ -63,26 +36,10 @@ export default function Projects() {
                   {p.tag}
                 </span>
 
-                <div
-                  className="relative mt-6 flex h-44 items-end gap-2 rounded-xl border border-white/[0.06] bg-black/30 p-4"
-                  style={{
-                    backgroundImage:
-                      'repeating-linear-gradient(0deg, rgba(255,255,255,0.05) 0 1px, transparent 1px 25%)',
-                  }}
-                >
-                  {p.bars.map((h, j) => (
-                    <div
-                      key={j}
-                      className="chart-bar relative flex-1 origin-bottom rounded-t-sm bg-gradient-to-t from-violet-600 via-fuchsia-500 to-fuchsia-300/90"
-                      style={{ height: `${h}%`, boxShadow: '0 0 14px -2px rgba(192,132,252,0.55)' }}
-                    />
-                  ))}
-                </div>
-
-                <div className="mt-6 grid grid-cols-3 gap-3">
+                <div className="mt-8 grid grid-cols-3 gap-3">
                   {p.metrics.map((m) => (
-                    <div key={m.label} className="rounded-xl border border-white/[0.07] bg-white/[0.03] p-3 text-center">
-                      <div className="font-display text-lg font-medium text-white md:text-xl">{m.value}</div>
+                    <div key={m.label} className="rounded-xl border border-white/[0.07] bg-white/[0.03] p-4 text-center">
+                      <div className="font-display text-xl font-medium text-gradient md:text-3xl">{m.value}</div>
                       <div className="mt-1 font-mono text-[0.6rem] uppercase tracking-wider text-white/40">{m.label}</div>
                     </div>
                   ))}
@@ -104,7 +61,7 @@ export default function Projects() {
                 {'links' in p && p.links && (
                   <div className="mt-5 flex flex-wrap gap-4">
                     {p.links.map((l) => (
-                      <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className="font-mono text-xs uppercase tracking-wider text-fuchsia-300 underline underline-offset-4" data-hover>
+                      <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className="rounded-full border border-fuchsia-400/40 bg-fuchsia-500/10 px-4 py-2 font-mono text-xs uppercase tracking-wider text-fuchsia-200 transition-colors hover:bg-fuchsia-500/25" data-hover>
                         {l.label} ↗
                       </a>
                     ))}

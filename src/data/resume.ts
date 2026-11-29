@@ -92,7 +92,6 @@ export const PROJECTS = [
       { value: '1,207', label: 'Refunds reviewed' },
       { value: '20', label: 'SQL queries' },
     ],
-    bars: [88, 62, 74, 91, 57, 83, 69, 95],
     tag: 'Profitability · Refund review · 7 tables',
   },
   {
@@ -104,7 +103,6 @@ export const PROJECTS = [
       { value: '$994.18K', label: 'Cleaned/imputed spend' },
       { value: '2', label: 'Power BI pages' },
     ],
-    bars: [78, 85, 60, 92, 68, 78, 88, 64],
     tag: 'Customer segments · 30 items · 12 SQL analyses',
   },
   {
@@ -116,7 +114,6 @@ export const PROJECTS = [
       { value: '$816,994', label: 'Sales analyzed' },
       { value: '29.81%', label: 'Gross margin' },
     ],
-    bars: [72, 85, 60, 92, 68, 78, 88, 64],
     tag: 'Data quality · Five tables · Reporting design',
   },
   {
@@ -128,7 +125,6 @@ export const PROJECTS = [
       { value: '5x5', label: 'Sensitivity matrix' },
       { value: 'Live', label: 'Streamlit app' },
     ],
-    bars: [60, 72, 80, 66, 90, 74, 84, 70],
     tag: 'DCF · WACC · Gemini memos',
     links: [
       { label: 'Live app', href: 'https://ai-equity-valuation.streamlit.app' },
@@ -144,7 +140,6 @@ export const PROJECTS = [
       { value: 'SQL', label: 'Delay history' },
       { value: 'Live', label: 'Streamlit app' },
     ],
-    bars: [70, 58, 82, 64, 88, 72, 78, 92],
     tag: 'REST APIs · Function calling · Delays',
     links: [
       { label: 'Live app', href: 'https://indian-railways-delay-agent.streamlit.app' },
