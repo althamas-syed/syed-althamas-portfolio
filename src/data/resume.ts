@@ -1,7 +1,7 @@
 export const PROFILE = {
   name: 'Syed Althamas',
   role: 'Data Analyst | MIS & Finance Reporting Analyst',
-  location: 'Kurnool, Andhra Pradesh, India',
+  location: 'Banaganapalle, Andhra Pradesh, India',
   phone: '+91 7207040700',
   email: 'althamassyed@gmail.com',
   linkedin: 'https://www.linkedin.com/in/syedalthamas',
