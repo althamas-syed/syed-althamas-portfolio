@@ -18,7 +18,7 @@ export const PROFILE = {
   languages: ['English (Professional)', 'Telugu (Native)', 'Hindi (Working)'],
 }
 
-export const STATS = [
+export const STATS: { count: number; suffix: string; prefix?: string; decimals: number; label: string }[] = [
   { count: 183979, suffix: '', decimals: 0, label: 'Retail source rows analyzed' },
   { count: 20, suffix: '', decimals: 0, label: 'Retail SQL business queries' },
   { count: 5000, suffix: '', decimals: 0, label: 'Shopping customers analyzed' },
